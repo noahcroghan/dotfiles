@@ -17,5 +17,5 @@ Uses [Chezmoi](https://www.chezmoi.io/) for fast, scalable, cross-platform suppo
 Defaults:
 
 ```zsh
-defaults write -g NSConvolutionOverride1 -float 1.4e-45
+defaults write -g NSConvolutionOverride1 -float 1.4e-45  # Square corners
 ```
