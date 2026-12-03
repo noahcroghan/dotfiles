@@ -1,0 +1,252 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+
+{
+  // Set `false` to disable any
+  "auto_install_extensions": {
+    "alabaster": true,
+    "codeowners": true,
+    "colored-zed-icons-theme": true,
+    "csharp": true,
+    "dart": true,
+    "dockerfile": true,
+    "emmet": true,
+    "git-firefly": true,
+    "html": true,
+    "latex": true,
+    "log": true,
+    "lua": true,
+    "make": true,
+    "markdownlint": true,
+    "nginx": true,
+    "scss": true,
+    "swift": true,
+    "toml": true,
+    "typst": true,
+    "vscode-dark-modern": true,
+    "vscode-light-modern": true,
+    "xml": true,
+  },
+  "buffer_font_weight": 400.0,
+  "vim_mode": false,
+  "git": {
+    "inline_blame": {
+      "show_commit_summary": true,
+      "location": "status_bar",
+      "enabled": true,
+    },
+    "auto_fetch": {
+      "interval_secs": 60,
+      "enabled": true,
+    },
+    "date_format": "locale",
+  },
+  "restore_on_startup": "launchpad",
+  "window_title_separator": " - ",
+  "on_new_window": "launchpad",
+  "cli_default_open_behavior": "new_window",
+  "markdown_preview": {},
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "indent_guides": {
+    "background_coloring": "disabled",
+    "coloring": "indent_aware",
+  },
+  "colorize_brackets": true,
+  "buffer_line_height": "comfortable",
+  "format_on_save": "on",
+  "diff_view_style": "unified",
+  "title_bar": {
+    "show_menus": false,
+    "show_branch_status_icon": true,
+    "show": "always",
+    "show_user_picture": false,
+  },
+  "calls": {
+    "mute_on_join": true,
+  },
+  "git_panel": {
+    "group_by": "none",
+    "tree_view": true,
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "tabs": {
+    "git_status": true,
+    "file_icons": true,
+  },
+  "lsp": {
+    "markdownlint": {
+      "settings": {
+        // Line length
+        "MD013": false,
+        // First line in a file should be a top-level heading
+        "MD041": false,
+      },
+    },
+    "ltex": {
+      "settings": {
+        "ltex": {
+          "language": "en-US",
+          "checkFrequency": "edit",
+          "completionEnabled": false,
+          "additionalRules": {
+            "enablePickyRules": true, // more Grammarly-like style checks
+          },
+          // Words to ignore (add your own; Zed can't do "Add to dictionary" from code actions)
+          "dictionary": {
+            "en-US": ["chezmoi", "Zed", "LTeX"],
+          },
+          "disabledRules": {
+            "en-US": [],
+          },
+          // Optional: use your local LanguageTool server (e.g. with n-gram data) instead of the embedded one
+          // "languageToolHttpServerUri": "http://localhost:8081",
+        },
+      },
+    },
+  },
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "show_edit_predictions": false,
+  "edit_predictions": {
+    "copilot": {
+      "enable_next_edit_suggestions": false,
+    },
+    "allow_data_collection": "no",
+    "provider": "copilot",
+    "mode": "subtle",
+  },
+  "minimap": {
+    "show": "auto",
+  },
+  "agent": {
+    "commit_message_model": {
+      "provider": "openai-subscribed",
+      "model": "gpt-6-luna",
+      "enable_thinking": false,
+    },
+    "tool_permissions": {
+      "default": "allow",
+    },
+    "default_model": {
+      "provider": "openai-subscribed",
+      "model": "gpt-6.1-sol",
+      "enable_thinking": true,
+      "effort": "high",
+    },
+    "terminal_init_command": "pi", // also can run an auto update with custom function in `~/.zshrc`
+    "favorite_models": [
+      {
+        "provider": "openai-subscribed",
+        "model": "gpt-6-luna",
+        "enable_thinking": true,
+        "effort": "medium",
+      },
+    ],
+    "threads_sidebar": {
+      "position": "right",
+    },
+    "dock": "right",
+  },
+  "project_panel": {
+    "dock": "left",
+  },
+  "terminal": {
+    "font_size": 12.0,
+    "option_as_meta": true,
+    "working_directory": "first_project_directory",
+    "blinking": "terminal_controlled",
+    "cursor_shape": "bar",
+  },
+  "agent_servers": {
+    "antigravity-acp": {
+      "default_config_options": {
+        "mode": "yolo",
+      },
+      "type": "registry",
+    },
+    "opencode": {
+      "type": "registry",
+    },
+    "pi-acp": {
+      "favorite_config_option_values": {
+        "model": [
+          "anthropic/claude-opus-5-5",
+          "openai/gpt-6.1-terra",
+          "openai/gpt-6-luna",
+          "openai/gpt-6-astra",
+          "anthropic/claude-haiku-5-5",
+          "anthropic/claude-sonnet-5-5",
+          "anthropic/claude-fable-5-2",
+          "openai/gpt-6.2-sol",
+          "openai/gpt-6.2-astra",
+        ],
+      },
+      "default_config_options": {
+        "model": "anthropic/claude-opus-5-5",
+      },
+      "type": "registry",
+    },
+    "github-copilot-cli": {
+      "favorite_config_option_values": {
+        "allow_all": ["on"],
+      },
+      "default_config_options": {
+        "allow_all": "on",
+      },
+      "type": "registry",
+    },
+    "codex-acp": {
+      "default_config_options": {
+        "mode": "agent",
+        "reasoning_effort": "high",
+        "model": "gpt-6.2-sol",
+      },
+      "type": "registry",
+    },
+    "claude-acp": {
+      "default_config_options": {
+        "model": "opus",
+        "fast": false,
+        "effort": "high",
+        "mode": "auto",
+      },
+      "type": "registry",
+    },
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false,
+  },
+  "base_keymap": "VSCode",
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Colored Zed Icons Theme Light",
+    "dark": "Colored Zed Icons Theme Dark",
+  },
+  "ui_font_size": 15.0,
+  "buffer_font_size": 15.0,
+  "theme": {
+    "mode": "system",
+    "light": "Alabaster BG",
+    "dark": "VSCode Dark Modern",
+  },
+  "languages": {
+    "Markdown": {
+      "soft_wrap": "none",
+    },
+  },
+}
