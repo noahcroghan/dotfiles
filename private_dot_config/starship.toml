@@ -1,283 +1,331 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# ─────────────────────────────────────────────────────────────
-#  Ayu prompt for Starship
-#  Switch themes by changing `palette` to ayu_dark | ayu_mirage | ayu_light
-#  Requires a Nerd Font (for powerline separators + glyphs)
-# ─────────────────────────────────────────────────────────────
-
-palette = "ayu_dark"
-add_newline = true
-
-format = """
-[](fg:ayu_bg1)\
-$os\
-$username\
-$hostname\
-[](fg:ayu_bg1 bg:ayu_bg2)\
-$directory\
-$git_branch\
-$git_status\
-[](fg:ayu_bg2 bg:ayu_bg1)\
-$nodejs\
-$rust\
-$golang\
-$python\
-$java\
-$kotlin\
-$c\
-$dotnet\
-$php\
-$ruby\
-$lua\
-$zig\
-$haskell\
-$elixir\
-$docker_context\
-$conda\
-$cmd_duration\
-$time\
-[](fg:ayu_bg1)\
-$line_break\
-$character"""
-
-# ── Palettes ────────────────────────────────────────────────
-
-[palettes.ayu_dark]
-ayu_bg     = "#0b0e14"
-ayu_bg1    = "#151a23"
-ayu_bg2    = "#232a35"
-ayu_fg     = "#bfbdb6"
-ayu_muted  = "#6c7380"
-ayu_accent = "#e6b450"
-ayu_yellow = "#ffb454"
-ayu_orange = "#ff8f40"
-ayu_red    = "#d95757"
-ayu_pink   = "#f07178"
-ayu_green  = "#aad94c"
-ayu_blue   = "#59c2ff"
-ayu_teal   = "#39bae6"
-ayu_cyan   = "#95e6cb"
-ayu_purple = "#d2a6ff"
-ayu_tan    = "#e6b673"
-
-[palettes.ayu_mirage]
-ayu_bg     = "#1f2430"
-ayu_bg1    = "#242b38"
-ayu_bg2    = "#323945"
-ayu_fg     = "#cccac2"
-ayu_muted  = "#707a8c"
-ayu_accent = "#ffcc66"
-ayu_yellow = "#ffd173"
-ayu_orange = "#ffa759"
-ayu_red    = "#ff6666"
-ayu_pink   = "#f28779"
-ayu_green  = "#d5ff80"
-ayu_blue   = "#73d0ff"
-ayu_teal   = "#5ccfe6"
-ayu_cyan   = "#95e6cb"
-ayu_purple = "#dfbfff"
-ayu_tan    = "#ffdfb3"
-
-[palettes.ayu_light]
-ayu_bg     = "#fcfcfc"
-ayu_bg1    = "#eceff2"
-ayu_bg2    = "#dee1e6"
-ayu_fg     = "#5c6166"
-ayu_muted  = "#8a9199"
-ayu_accent = "#ffaa33"
-ayu_yellow = "#f2ae49"
-ayu_orange = "#fa8d3e"
-ayu_red    = "#e65050"
-ayu_pink   = "#f07171"
-ayu_green  = "#86b300"
-ayu_blue   = "#399ee6"
-ayu_teal   = "#55b4d4"
-ayu_cyan   = "#4cbf99"
-ayu_purple = "#a37acc"
-ayu_tan    = "#e6ba7e"
-
-# ── Segment 1: os / user / host ─────────────────────────────
-
-[os]
-disabled = false
-style = "bg:ayu_bg1 fg:ayu_accent"
-format = "[ $symbol]($style)"
-
-[os.symbols]
-Alpine = ""
-Arch = ""
-Debian = ""
-Fedora = ""
-Linux = ""
-Macos = ""
-NixOS = ""
-Raspbian = ""
-Redhat = ""
-Ubuntu = ""
-Windows = ""
-
-[username]
-show_always = false          # only shows for root or over SSH
-style_user = "bg:ayu_bg1 fg:ayu_fg"
-style_root = "bg:ayu_bg1 fg:ayu_red bold"
-format = "[ $user]($style)"
-
-[hostname]
-ssh_only = true
-style = "bg:ayu_bg1 fg:ayu_tan"
-format = "[@$hostname]($style)"
-
-# ── Segment 2: directory + git ──────────────────────────────
-
-[directory]
-style = "bg:ayu_bg2 fg:ayu_blue bold"
-format = "[ $path ]($style)[$read_only]($read_only_style)"
-read_only = " "
-read_only_style = "bg:ayu_bg2 fg:ayu_red"
-home_symbol = "~"
-truncation_length = 3
-truncation_symbol = "…/"
-truncate_to_repo = true
-
-[directory.substitutions]
-"Documents" = "󰈙"
-"Downloads" = ""
-"Music" = "󰝚"
-"Pictures" = ""
-"Developer" = "󰲋"
-"Projects" = ""
-
-[git_branch]
-symbol = ""
-style = "bg:ayu_bg2 fg:ayu_green"
-format = "[$symbol $branch ]($style)"
-truncation_length = 24
-truncation_symbol = "…"
-
-[git_status]
-style = "bg:ayu_bg2 fg:ayu_pink"
-format = '([$all_status$ahead_behind ]($style))'
-conflicted = "= "
-ahead = "⇡${count} "
-behind = "⇣${count} "
-diverged = "⇕⇡${ahead_count}⇣${behind_count} "
-untracked = "?${count} "
-stashed = "\\$${count} "
-modified = "!${count} "
-staged = "+${count} "
-renamed = "»${count} "
-deleted = "✘${count} "
-
-# ── Segment 3: toolchains, duration, clock ──────────────────
-
-[nodejs]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_green"
-format = "[ $symbol $version ]($style)"
-
-[rust]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_orange"
-format = "[ $symbol $version ]($style)"
-
-[golang]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_teal"
-format = "[ $symbol $version ]($style)"
-
-[python]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_yellow"
-format = '[ $symbol $version( \($virtualenv\)) ]($style)'
-
-[java]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_pink"
-format = "[ $symbol $version ]($style)"
-
-[kotlin]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_purple"
-format = "[ $symbol $version ]($style)"
-
-[c]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_blue"
-format = "[ $symbol $version ]($style)"
-
-[dotnet]
-symbol = "󰪮"
-style = "bg:ayu_bg1 fg:ayu_purple"
-format = "[ $symbol $tfm ]($style)"
-
-[php]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_purple"
-format = "[ $symbol $version ]($style)"
-
-[ruby]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_red"
-format = "[ $symbol $version ]($style)"
-
-[lua]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_blue"
-format = "[ $symbol $version ]($style)"
-
-[zig]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_yellow"
-format = "[ $symbol $version ]($style)"
-
-[haskell]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_purple"
-format = "[ $symbol $version ]($style)"
-
-[elixir]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_purple"
-format = "[ $symbol $version ]($style)"
-
-[docker_context]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_teal"
-format = "[ $symbol $context ]($style)"
-only_with_files = true
-
-[conda]
-symbol = ""
-style = "bg:ayu_bg1 fg:ayu_cyan"
-format = "[ $symbol $environment ]($style)"
-ignore_base = true
-
-[cmd_duration]
-min_time = 500
-style = "bg:ayu_bg1 fg:ayu_tan"
-format = "[  $duration ]($style)"
-
-[time]
-disabled = false
-time_format = "%I:%M %p"
-style = "bg:ayu_bg1 fg:ayu_muted"
-format = "[  $time ]($style)"
-
-# ── Prompt line ─────────────────────────────────────────────
-
-[character]
-success_symbol = "[❯](bold ayu_accent)"
-error_symbol = "[❯](bold ayu_red)"
-vicmd_symbol = "[❮](bold ayu_purple)"
-
-# ── Quiet modules ───────────────────────────────────────────
-
-[package]
-disabled = true
+# Based on the official Starship "Nerd Font Symbols" preset:
+# https://starship.rs/presets/nerd-font  (`starship preset nerd-font-symbols`)
 
 [aws]
-disabled = true
+symbol = " "
+
+[azure]
+symbol = " "
+
+[battery]
+full_symbol = "󰁹 "
+charging_symbol = "󰂄 "
+discharging_symbol = "󰂃 "
+unknown_symbol = "󰂑 "
+empty_symbol = "󰂎 "
+
+[buf]
+symbol = " "
+
+[bun]
+symbol = " "
+
+[c]
+symbol = " "
+
+[cpp]
+symbol = " "
+
+[cmake]
+symbol = " "
+
+[cobol]
+symbol = " "
+
+[conda]
+symbol = " "
+
+[container]
+symbol = " "
+
+[crystal]
+symbol = " "
+
+[dart]
+symbol = " "
+
+[deno]
+symbol = " "
+
+[direnv]
+symbol = " "
+
+[directory]
+read_only = " 󰌾"
+
+[docker_context]
+symbol = " "
+
+[dotnet]
+symbol = " "
+format = "via [$symbol($version )(󰓾 $tfm )]($style)" # nf-md-target (default: 🎯)
+
+[elixir]
+symbol = " "
+
+[elm]
+symbol = " "
+
+[erlang]
+symbol = " "
+
+[fennel]
+symbol = " "
+
+[fortran]
+symbol = " "
+
+[fossil_branch]
+symbol = " "
 
 [gcloud]
-disabled = true
+symbol = "󱇶 "
+
+[gleam]
+symbol = " "
+
+[git_branch]
+symbol = " "
+
+[git_commit]
+tag_symbol = '  '
+
+[golang]
+symbol = " "
+
+[gradle]
+symbol = " "
+
+[guix_shell]
+symbol = " "
+
+[haskell]
+symbol = " "
+
+[haxe]
+symbol = " "
+
+[helm]
+symbol = " "
+
+[hg_branch]
+symbol = " "
+
+[hostname]
+ssh_symbol = " "
+
+[java]
+symbol = " "
+
+[jj_bookmark]
+symbol = " "
+
+[julia]
+symbol = " "
+
+[kotlin]
+symbol = " "
+
+[kubernetes]
+symbol = "󱃾 "
+
+[lua]
+symbol = " "
+
+[maven]
+symbol = " "
+
+[memory_usage]
+symbol = "󰍛 "
+
+[meson]
+symbol = "󰔷 "
+
+[mojo]
+symbol = "󰈸 "
+
+[nats]
+symbol = " "
+
+[netns]
+symbol = "󰛳 "
+
+[nim]
+symbol = " "
+
+[nix_shell]
+symbol = " "
+
+[nodejs]
+symbol = " "
+
+[ocaml]
+symbol = " "
+
+[odin]
+symbol = "󰟢 "
+
+[opa]
+symbol = " "
+
+[openstack]
+symbol = " "
+
+[os.symbols]
+AIX = " "
+AlmaLinux = " "
+Alpaquita = " "
+Alpine = " "
+ALTLinux = " "
+Amazon = " "
+Android = " "
+AOSC = " "
+Arch = " "
+Artix = " "
+Bazzite = " "
+Bluefin = " "
+CachyOS = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Elementary = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = " "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Hurd = " "
+Illumos = " "
+InstantOS = " "
+Ios = "󰀷 "
+Kali = " "
+KDENeon = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+Nobara = " "
+OpenBSD = " "
+OpenCloudOS = " "
+openEuler = " "
+openSUSE = " "
+OracleLinux = "󰺡 "
+PikaOS = " "
+Pop = " "
+Raspbian = " "
+Redhat = "󱄛 "
+RedHatEnterprise = "󱄛 "
+Redox = "󰀘 "
+RockyLinux = " "
+Solus = " "
+SUSE = " "
+Ubuntu = " "
+Ultramarine = " "
+Unknown = " "
+Uos = " "
+Void = " "
+Windows = "󰍲 "
+Zorin = " "
+
+[package]
+symbol = "󰏗 "
+
+[perl]
+symbol = " "
+
+[php]
+symbol = " "
+
+[pijul_channel]
+symbol = " "
+
+[pixi]
+symbol = "󰏗 "
+
+[pulumi]
+symbol = " "
+
+[purescript]
+symbol = " "
+
+[python]
+symbol = " "
+
+[raku]
+symbol = "󱖊 "
+
+[red]
+symbol = "󱍼 "
+
+[rlang]
+symbol = "󰟔 "
+
+[ruby]
+symbol = " "
+
+[rust]
+symbol = "󱘗 "
+
+[scala]
+symbol = " "
+
+[shlvl]
+symbol = "󰹍 "
+
+[singularity]
+symbol = " "
+
+[solidity]
+symbol = " "
+
+[spack]
+symbol = " "
+
+[status]
+symbol = " "
+not_executable_symbol = "" # nf-fa-ban (default: 🚫)
+not_found_symbol = "" # nf-fa-search (default: 🔍)
+sigint_symbol = "" # nf-fa-hand (default: 🧱)
+signal_symbol = "" # nf-fa-bolt (default: ⚡)
+
+[sudo]
+symbol = " "
+
+[swift]
+symbol = " "
+
+[terraform]
+symbol = " "
+
+[vlang]
+symbol = " "
+
+[typst]
+symbol = " "
+
+[vagrant]
+symbol = " "
+
+[xmake]
+symbol = " "
+
+[zig]
+symbol = " "
+
+# --- Extra overrides (not covered by the preset; defaults are color emoji) ---
+# Icons checked against https://www.nerdfonts.com/cheat-sheet (v3.5.1)
+
+[claude_cost]
+symbol = "󰄔 " # nf-md-cash (default: 💰)
+
+[claude_model]
+symbol = " " # nf-cod-claude (default: 🤖)
